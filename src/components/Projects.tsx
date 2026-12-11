@@ -98,14 +98,12 @@ const projects: Project[] = [
     num: "03",
     title: "Vulcano",
     desc: {
-      EN: "Growing ERP system managing multiple areas, from sales to warehouse operations.",
-      ES: "Sistema ERP en crecimiento que gestiona múltiples áreas, desde el área comercial hasta el almacén.",
+      EN: "Web platform for sales, quotes, orders, approvals, reports and bulk uploads, later extended to retail stores. Integrated with the company ERP and the e-invoicing provider so teams query documents in one place.",
+      ES: "Plataforma web para ventas, cotizaciones, pedidos, aprobaciones, reportes y carga masiva, ampliada luego a tiendas. Integrada con el ERP de la empresa y con el operador de facturación electrónica para consultar documentos en un solo lugar.",
     },
     stack: ["Python", "FastAPI", "React", "SQL Server", "IIS"],
     date: "2025 - Presente",
     url: "#",
-    // Sistema interno de PROMHIL: oculto hasta confirmar que la empresa está de acuerdo.
-    hidden: true,
     image: prom1,
     gallery: [prom1, prom2, prom3, prom4],
   },
