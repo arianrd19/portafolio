@@ -6,7 +6,7 @@ type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 const LanguageContext = createContext<Ctx | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("EN");
+  const [lang, setLangState] = useState<Lang>("ES");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -14,8 +14,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (saved === "EN" || saved === "ES") {
       setLangState(saved);
     } else {
+      // Español por defecto; inglés solo si el navegador está en inglés
       const nav = navigator.language?.toLowerCase() ?? "";
-      if (nav.startsWith("es")) setLangState("ES");
+      setLangState(nav.startsWith("en") ? "EN" : "ES");
     }
   }, []);
 

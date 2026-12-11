@@ -17,6 +17,8 @@ const slugs = [
   "github",
   "figma",
   "python",
+  "fastapi",
+  "flask",
   "django",
   "php",
   "laravel",
@@ -55,13 +57,39 @@ const cloudProps = {
 
 export function IconCloudGlobe() {
   const [data, setData] = useState<any>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetchSimpleIcons({ slugs }).then(setData);
+    let cancelled = false;
+    // Si el CDN de iconos no responde, mostramos la lista en texto en vez de quedarnos en "Cargando..."
+    const timer = setTimeout(() => !cancelled && setFailed(true), 6000);
+    fetchSimpleIcons({ slugs })
+      .then((d) => {
+        if (cancelled) return;
+        clearTimeout(timer);
+        setData(d);
+      })
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, []);
 
-  if (!data) {
-    return <div>Cargando...</div>;
+  if (!data || failed) {
+    if (!failed) return <div className="font-mono-ui text-xs text-muted-foreground">Cargando...</div>;
+    return (
+      <div className="flex flex-wrap justify-center gap-2 max-w-md">
+        {slugs.map((s) => (
+          <span
+            key={s}
+            className="font-mono-ui text-xs px-3 py-1.5 border border-border/60 rounded text-muted-foreground"
+          >
+            {s.replace("dotjs", ".js").replace("html5", "HTML").replace("css3", "CSS")}
+          </span>
+        ))}
+      </div>
+    );
   }
 
   const renderedIcons = Object.values(data.simpleIcons).map((icon: any) =>

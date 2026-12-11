@@ -40,6 +40,8 @@ import rut3 from "@/assets/ruteando3.png";
 import rut4 from "@/assets/ruteando4.png";
 import rut5 from "@/assets/ruteando5.png";
 
+import bot1 from "@/assets/botgastos1.png";
+
 type Project = {
   num: string;
   title: string;
@@ -49,6 +51,8 @@ type Project = {
   url: string;
   image: string;
   gallery?: string[];
+  /** Oculto del sitio hasta confirmar que se puede mostrar */
+  hidden?: boolean;
 };
 
 const projects: Project[] = [
@@ -56,8 +60,8 @@ const projects: Project[] = [
     num: "01",
     title: "Ruteando Modo Alfa",
     desc: {
-      EN: "Landing page designed to promote local tours in Piura.",
-      ES: "Landing page diseñada para promocionar tours locales en Piura.",
+      EN: "Landing page for a local tour business in Piura: presents the tours and takes visitors straight to booking contact.",
+      ES: "Landing page para un negocio de tours en Piura: presenta los tours y lleva al visitante directo a reservar por contacto.",
     },
     stack: ["React", "HTML", "CSS", "JavaScript"],
     date: "2026",
@@ -69,14 +73,26 @@ const projects: Project[] = [
     num: "02",
     title: "CENPROD",
     desc: {
-      EN: "Real-time management and query system adaptable via Google Sheets. Features QR certificate generation with instant validation.",
-      ES: "Sistema de gestión y consultas adaptable en tiempo real vía Google Sheets. Genera certificados con QR para validación instantánea.",
+      EN: "Freelance work for a teacher-training center. A platform that generates certificates automatically, each with a QR code for instant public validation, plus a sales system where every salesperson logs sales and sees their monthly performance, commissions and team ranking.",
+      ES: "Trabajo freelance para un centro de formación docente. Plataforma que genera certificados automáticamente, cada uno con un código QR para validarlo al instante, y un sistema de ventas donde cada vendedor registra sus ventas y ve su rendimiento mensual, comisiones y ranking del equipo.",
     },
-    stack: ["React", "JavaScript", "Node.js", "Google Sheets API", "QR Code Generation"],
+    stack: ["Python", "FastAPI", "React", "Google Sheets", "Supabase", "QR"],
     date: "2026",
     url: "#",
     image: cen1,
     gallery: [cen1, cen2, cen3, cen4, cen5],
+  },
+  {
+    num: "07",
+    title: "Bot de gastos con IA",
+    desc: {
+      EN: "Telegram bot that logs expenses from a text, a voice note or a photo of a receipt. AI transcribes the voice and reads the receipt, and every expense lands in Google Sheets. Running in production on free-tier services.",
+      ES: "Bot de Telegram que registra gastos con un texto, una nota de voz o la foto de un recibo. La IA transcribe la voz y lee el recibo, y cada gasto queda en Google Sheets. Funciona en producción con servicios gratuitos.",
+    },
+    stack: ["Python", "Telegram Bot API", "Google Sheets", "Groq Whisper", "Groq Vision", "Railway"],
+    date: "2025",
+    url: "#",
+    image: bot1,
   },
   {
     num: "03",
@@ -85,9 +101,11 @@ const projects: Project[] = [
       EN: "Growing ERP system managing multiple areas, from sales to warehouse operations.",
       ES: "Sistema ERP en crecimiento que gestiona múltiples áreas, desde el área comercial hasta el almacén.",
     },
-    stack: ["Python", "FastAPI", "React", "SQL", "AIIS"],
+    stack: ["Python", "FastAPI", "React", "SQL Server", "IIS"],
     date: "2025 - Presente",
     url: "#",
+    // Sistema interno de PROMHIL: oculto hasta confirmar que la empresa está de acuerdo.
+    hidden: true,
     image: prom1,
     gallery: [prom1, prom2, prom3, prom4],
   },
@@ -108,8 +126,8 @@ const projects: Project[] = [
     num: "05",
     title: "Lavandería Lucy",
     desc: {
-      EN: "Custom laundry management system with order tracking, finance control, and detailed reports.",
-      ES: "Sistema a medida para gestión de órdenes, seguimiento de procesos, control de finanzas y reportes detallados.",
+      EN: "Custom system for a laundry business: orders and their status from intake to delivery, customers, payments and income, with daily dashboards and reports.",
+      ES: "Sistema a medida para una lavandería: pedidos y su estado desde la recepción hasta la entrega, clientes, pagos e ingresos, con dashboard diario y reportes.",
     },
     stack: ["Python", "FastAPI", "React", "SQL", "Render"],
     date: "2024",
@@ -301,7 +319,8 @@ export function Projects() {
   const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const displayedProjects = showAll ? projects : projects.slice(0, 3);
+  const visibleProjects = projects.filter((p) => !p.hidden);
+  const displayedProjects = showAll ? visibleProjects : visibleProjects.slice(0, 3);
 
   return (
     <section id="projects" className="px-6 md:px-10 lg:px-16 2xl:px-24 py-10 md:py-16 w-full relative z-10">
