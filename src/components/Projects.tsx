@@ -98,8 +98,8 @@ const projects: Project[] = [
     num: "03",
     title: "Vulcano",
     desc: {
-      EN: "Web platform for sales, quotes, orders, approvals, reports and bulk uploads, later extended to retail stores. Integrated with the company ERP and the e-invoicing provider so teams query documents in one place.",
-      ES: "Plataforma web para ventas, cotizaciones, pedidos, aprobaciones, reportes y carga masiva, ampliada luego a tiendas. Integrada con el ERP de la empresa y con el operador de facturación electrónica para consultar documentos en un solo lugar.",
+      EN: "Web platform in production for over a year, handling high-volume operations. It covers sales, quotes, orders, payments, self-service, automatic approvals, full reporting and bulk uploads, and was later extended to retail stores. Integrated with the company ERP and the e-invoicing provider so teams query documents in one place.",
+      ES: "Plataforma web en producción hace más de 1 año que procesa operaciones de alto volumen. Cubre ventas, cotizaciones, pedidos, pagos, autoservicio, aprobación automática, reportes completos y carga masiva, y se amplió luego a tiendas. Integrada con el ERP de la empresa y con el operador de facturación electrónica para consultar documentos en un solo lugar.",
     },
     stack: ["Python", "FastAPI", "React", "SQL Server", "IIS"],
     date: "2025 - Presente",
